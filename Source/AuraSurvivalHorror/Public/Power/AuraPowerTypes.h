@@ -1,15 +1,20 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AuraPowerTypes.generated.h"
 
-/**
- * 
- */
-class AURASURVIVALHORROR_API AuraPowerTypes
-{
-public:
-	AuraPowerTypes();
-	~AuraPowerTypes();
+class UAuraPowerConsumerComponent;
+class UAuraPowerProviderComponent;
+
+USTRUCT()
+struct AURASURVIVALHORROR_API FAuraPowerCircuit {
+  GENERATED_BODY()
+
+  UPROPERTY()
+  TArray<TObjectPtr<UAuraPowerProviderComponent>> Providers;
+
+  UPROPERTY()
+  TArray<TObjectPtr<UAuraPowerConsumerComponent>> Consumers;
+
+  bool bPowered = false;
 };
